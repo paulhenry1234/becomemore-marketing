@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="BecomeMore aide à créer une routine quotidienne de motivation avec des affirmations, des thèmes visuels apaisants et des fonctionnalités premium." />
+  <title>BecomeMore - Motivation et bien-être</title>
+  <style>
+    :root {
+      --bg: #f4eee6;
+      --bg-2: #e7dccd;
+      --card: rgba(255,255,255,0.74);
+      --text: #1d1c1a;
+      --muted: #625a4f;
+      --line: rgba(29,28,26,0.08);
+      --accent: #2f3a36;
+      --accent-2: #8c6f4f;
+      --shadow: 0 24px 80px rgba(73, 60, 43, 0.12);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.8), transparent 35%),
+        radial-gradient(circle at 80% 15%, rgba(210,177,132,0.18), transparent 24%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,0.62), transparent 28%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 34px 20px 64px;
+      position: relative;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(8px);
+      opacity: 0.75;
+    }
+
+    .orb.one {
+      width: 220px;
+      height: 220px;
+      top: -70px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,255,255,0) 72%);
+    }
+
+    .orb.two {
+      width: 300px;
+      height: 300px;
+      right: -120px;
+      top: 110px;
+      background: radial-gradient(circle, rgba(176,154,121,0.22), rgba(176,154,121,0) 70%);
+    }
+
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid rgba(29,28,26,0.08);
+      color: var(--accent);
+      font-size: 0.88rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .pill::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #8e9b91, #35413b);
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      max-width: 12ch;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 2vw, 1.16rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.08);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.62);
+      color: var(--accent);
+      border-color: var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .card .inner {
+      padding: 28px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--line);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .feature span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.6));
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .pricing {
+      margin-top: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .price {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.58);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .price strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .price span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(47,58,54,0.1);
+      color: var(--accent);
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    a.link {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 840px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card .inner {
+        padding: 22px;
+      }
+
+      .price {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">BecomeMore · App de motivation</div>
+      <h1>Commence ta journée avec plus de calme et de confiance.</h1>
+      <p class="lede">
+        BecomeMore t’aide à construire une routine simple de bien-être grâce à des affirmations,
+        des thèmes visuels apaisants et un accès premium conçu pour t’accompagner au quotidien.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="https://paulhenry1234.github.io/becomemore-support/">Support</a>
+        <a class="btn secondary" href="https://paulhenry1234.github.io/becomemore-privacy/">Confidentialité</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="inner">
+          <h2>Pourquoi BecomeMore ?</h2>
+          <p>
+            Une expérience pensée pour t’aider à rester motivé, te recentrer et avancer avec plus de stabilité.
+          </p>
+
+          <div class="features">
+            <div class="feature">
+              <strong>Affirmations quotidiennes</strong>
+              <span>Des citations orientées mentalité positive, confiance et progression.</span>
+            </div>
+            <div class="feature">
+              <strong>Thèmes visuels apaisants</strong>
+              <span>Des ambiances douces pour rendre l’expérience plus agréable et immersive.</span>
+            </div>
+            <div class="feature">
+              <strong>Abonnement simple</strong>
+              <span>Essai gratuit, puis choix entre abonnement mensuel ou annuel.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="inner">
+          <h2>Offres</h2>
+          <p>Exemple de présentation marketing à afficher sur la page.</p>
+
+          <div class="pricing">
+            <div class="price">
+              <div>
+                <strong>Essai gratuit</strong>
+                <span>6 jours d’accès complet</span>
+              </div>
+              <div class="badge">Sans engagement</div>
+            </div>
+
+            <div class="price">
+              <div>
+                <strong>Mensuel</strong>
+                <span>2,99 € / mois</span>
+              </div>
+              <div class="badge">Flexible</div>
+            </div>
+
+            <div class="price">
+              <div>
+                <strong>Annuel</strong>
+                <span>19,99 € / an</span>
+              </div>
+              <div class="badge">Le plus économique</div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>Routine</strong>
+              <span>Une app simple à ouvrir chaque jour.</span>
+            </div>
+            <div class="stat">
+              <strong>Focus</strong>
+              <span>Conçu pour rester léger et utile.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">
+      BecomeMore est une application iOS de bien-être et motivation.
+      Pour toute question, consulte la page <a class="link" href="https://paulhenry1234.github.io/becomemore-support/">support</a>.
+    </p>
+  </main>
+</body>
+</html>
